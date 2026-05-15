@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sarkari Setu | Government Scheme Finder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Scheme filters">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <strong>Sarkari Setu</strong>
+            <small data-i18n="brandTag">Schemes made simple</small>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="language" data-i18n="language">Language</label>
+          <div class="segmented" role="group" aria-label="Language">
+            <button class="active" type="button" data-language="en">English</button>
+            <button type="button" data-language="hi">हिन्दी</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="stateSelect" data-i18n="state">State or Union Territory</label>
+          <select id="stateSelect"></select>
+        </div>
+
+        <div class="control-group">
+          <label for="categorySelect" data-i18n="category">Category</label>
+          <select id="categorySelect">
+            <option value="all" data-i18n="allCategories">All categories</option>
+            <option value="students" data-i18n="students">Students</option>
+            <option value="farmers" data-i18n="farmers">Farmers</option>
+            <option value="women" data-i18n="women">Women</option>
+            <option value="health" data-i18n="health">Health</option>
+            <option value="business" data-i18n="business">Business</option>
+            <option value="housing" data-i18n="housing">Housing</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="searchInput" data-i18n="search">Search</label>
+          <input id="searchInput" type="search" placeholder="Scholarship, loan, pension..." />
+        </div>
+
+        <div class="trust-panel">
+          <strong data-i18n="trustTitle">Trust note</strong>
+          <p data-i18n="trustCopy">
+            This independent platform summarizes schemes and always sends users to official portals before applying.
+          </p>
+        </div>
+      </aside>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow" data-i18n="eyebrow">Central, state and UT scheme discovery</p>
+            <h1 data-i18n="title">Find government schemes by state, need and eligibility.</h1>
+            <p data-i18n="subtitle">
+              A bilingual public-service dashboard concept with verified links, plain-language explanations and an AI guide.
+            </p>
+            <div class="official-note" data-i18n="officialNote">
+              Independent guide, not a government website. Verify every scheme on its official portal.
+            </div>
+          </div>
+          <div class="impact-strip" aria-label="Platform highlights">
+            <div>
+              <strong id="schemeCount">0</strong>
+              <span data-i18n="activeSchemes">matching schemes</span>
+            </div>
+            <div>
+              <strong>36</strong>
+              <span data-i18n="statesCovered">states and UTs</span>
+            </div>
+            <div>
+              <strong>2</strong>
+              <span data-i18n="languages">languages</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace">
+          <div class="results-panel">
+            <div class="section-heading">
+              <div>
+                <h2 data-i18n="schemesTitle">Available schemes</h2>
+                <p id="resultSummary">Select a state to see relevant schemes.</p>
+              </div>
+              <button id="resetFilters" class="icon-button" type="button" title="Reset filters" aria-label="Reset filters">
+                <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+            <div id="schemeGrid" class="scheme-grid"></div>
+          </div>
+
+          <aside class="assistant-panel" aria-label="AI guide">
+            <div class="section-heading compact">
+              <div>
+                <h2 data-i18n="assistantTitle">AI scheme guide</h2>
+                <p data-i18n="assistantSubtitle">Explain eligibility in simple Hindi or English.</p>
+              </div>
+              <span class="status-dot" aria-label="Prototype"></span>
+            </div>
+
+            <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+            <form id="chatForm" class="chat-form">
+              <input
+                id="chatInput"
+                type="text"
+                placeholder="Ask: Which schemes can help a student?"
+                autocomplete="off"
+              />
+              <button type="submit" data-i18n="ask">Ask</button>
+            </form>
+
+            <div class="api-note">
+              <strong data-i18n="apiTitle">ChatGPT integration path</strong>
+              <p data-i18n="apiCopy">
+                Connect this panel to your backend, retrieve verified scheme records, then ask ChatGPT to explain only that trusted data.
+              </p>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
